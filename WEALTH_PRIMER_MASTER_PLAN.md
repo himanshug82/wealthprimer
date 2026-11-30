@@ -81,6 +81,8 @@ Details and sources: `_review/sprint-1/`.
 
 **Diagnosis.** The binding constraint is **indexing and trust**, not templates or page speed. Structure is organised by how the site was written (series of concepts), not by what a reader comes to do. The strongest assets — generated numbers, the Desi Bites case study, methodology, calculators — are under-exposed.
 
+**Update 30 Nov 2026 — the impressions were not spread over the period; they collapsed on 25 Oct.** Daily Search impressions ran 31–94 from 15–24 Oct, then 5 on 25 Oct and 0–6 a day since (last 28 days: 17 vs 685). Indexed pages fell from about 128 to about 55 that week and stand at 49. Live pages are technically clean. The main lead is an unfinished domain move: dummynotes.com (the site's domain until 30 Sep – 3 Oct) still has ~30 pages in Google's index and isn't verified in Search Console, so no Change of Address was filed. Fixes and the 14 Dec re-check are in `TODO.md`.
+
 ## 5. Product architecture
 
 ### Reader journeys
@@ -217,6 +219,7 @@ Add each new decision as a row; never delete a row — mark it superseded.
 
 - ~~Resubmit `sitemap.xml` in Search Console.~~ Done: resubmitted and read on 21 Nov 2026, status Success, 179 pages discovered.
 - ~~Add a GA4 internal-traffic filter and register the event custom dimensions.~~ Done 23 Nov 2026: the "Internal Traffic" filter (Exclude) is Active; `calculator_id`, `link_type`, `link_location` and `guide_id` registered. No IP rule (the site's `?internal=1` switch covers it). Still to do: open the site once with `?internal=1` on the phone's browser, and on any new browser you use.
+- **Finish the domain move (found 30 Nov 2026):** verify dummynotes.com as a Domain property in Search Console (DNS TXT at Squarespace), run Change of Address → wealthprimer.in, and make the Squarespace forwarding go to `https://wealthprimer.in/<path>` in one hop. Decide whether to pause scheduled posts until the indexed count recovers.
 - Supply the AdSense application status.
 - ~~Close or pause the Buttondown account (`wealthprimer`).~~ Done by the owner (confirmed 22 Nov 2026).
 - Check organic sessions monthly against the D4 bar (5,000+ a month, two months running).

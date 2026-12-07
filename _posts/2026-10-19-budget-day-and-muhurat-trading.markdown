@@ -18,6 +18,12 @@ term: "Muhurat trading"
 
 ## Two dates the market talks about every year
 
+**In short:** on Union Budget days from {{ b.first_year }} to {{ b.last_year }}
+the Nifty moved more than on an ordinary day, an average of {{ b.avg_abs_pct }}%
+either way against {{ all.avg_abs_pct }}%, but not in a direction you could rely
+on. Muhurat sessions rose {{ mu.rises }} times out of the {{ mu.n }} our price file
+covers, which is too few to tell apart from chance.
+
 The [first seasonality post]({% post_url 2026-10-18-sell-in-may-and-month-of-year %})
 tested calendar months. This one tests two dates that are specifically Indian
 and come with a lot of commentary:

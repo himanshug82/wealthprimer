@@ -34,7 +34,7 @@ Severity: **P0** gives a wrong or misleading number, **P1** is a broken or unusa
 
 | # | Finding | Sev |
 |---|---|---|
-| 2.9 | **The "engagement funnel" isn't a funnel.** `scroll_depth` (46) adds up the 25, 50, 75 and 100% hits, so it's bigger than `page_view` (23). Split it by the `percent` parameter, which first has to be registered as a custom dimension (it isn't yet: only `calculator_id`, `link_type`, `link_location` and `guide_id` are). | P0 |
+| 2.9 | **The "engagement funnel" isn't a funnel.** `scroll_depth` (46) adds up the 25, 50, 75 and 100% hits, so it's bigger than `page_view` (23). Split it by the `percent` parameter. *Correction, 7 Dec 2026:* `percent` was already registered as "Scroll depth percent" (event scope) on 25 Oct 2026; this row first said it wasn't. | P0 |
 
 ### Page 4: organic, deep reads, series
 
@@ -146,7 +146,7 @@ The thresholds (100 impressions, 2% CTR, positions 10 and 20) are owner-set work
 
 ### Page 4: "What do readers do?" (engagement)
 
-All GA4. Register custom dimension `percent` (event scope) first.
+All GA4. `percent` is registered as "Scroll depth percent" (since 25 Oct 2026).
 
 | Element | Detail |
 |---|---|
@@ -235,7 +235,27 @@ Second pass, same day:
 
 Still open:
 
-- **Owner, GA4 Admin:** register `percent` as an event-scoped custom dimension, unmark `scroll_depth` as a key event, and check enhanced-measurement Scrolls (2.3, 2.9, 2.11). Until then, "Key events" on Overview is scroll noise and the "Deep reads 75-90" filter can't be fixed.
-- Pages 4–7 of the spec.
+- **Owner, GA4 Admin:** unmark `scroll_depth` as a key event and add `calculator_complete` as one. (`percent` turned out to be registered already, and enhanced-measurement Scrolls is on: the built-in `scroll` event fires.) Original item: register `percent` as an event-scoped custom dimension, unmark `scroll_depth` as a key event, and check enhanced-measurement Scrolls (2.3, 2.9, 2.11). Until then, "Key events" on Overview is scroll noise and the "Deep reads 75-90" filter can't be fixed.
+- Pages 4–7 of the spec. Page 4 has its read funnel (third pass, below); its scorecards, table and two bar charts are still to build.
 - Old pages: 2.1/2.2 (scorecard comparisons and position), 2.12, 2.14 (GA4 side of the landing-page blend is all channels), 2.17/2.18 (source column and "likely real" segment), and 2.22. "Organic and query opportunities" overlaps page 3; hide it once page 3 is trusted.
 - No scatter chart and no rising/falling top-10 split on page 3 yet. The top table's Δ columns cover rising and falling for now.
+
+### Third pass (7 Dec 2026): page 4 read funnel
+
+- **New page "4 · What do readers do?"**, placed after page 3.
+- **New data-source field `Funnel step`** on the GA4 source:
+  `CASE WHEN Event name = "page_view" THEN "1 Viewed a page" WHEN Event name = "scroll_depth" AND Scroll depth percent = "25" THEN "2 Scrolled 25%" … "100" THEN "5 Scrolled 100%" WHEN Event name = "internal_click" THEN "6 Clicked to another page" END`.
+  Every other event is null.
+- **Bar chart on that page:**
+  - dimension `Funnel step`, metric Event count, sorted by step ascending, data labels on;
+  - new chart filter "Read funnel steps only" (Exclude `Funnel step` Is Null);
+  - report default date range.
+- **Note above the chart** explains that the bars count events, and that 75% ÷ views is the read-through rate. It also says not to draw conclusions below about 100 views.
+- **First reading, last 28 days:** 23 views; 16 reached 25%, 14 reached 50%, 9 reached 75%, 7 reached 100%. That makes the read-through rate 9 ÷ 23 ≈ 39%.
+- **No internal_click bar yet:** none fired in the period.
+- **Still to build on page 4:**
+  - the read-through and click-on scorecards;
+  - posts by read-through;
+  - internal_click by `link_location`;
+  - views by series.
+- **The old "Content and funnel" page** still has the summed `scroll_depth` funnel (2.9). Hide or delete it once page 4 is trusted.

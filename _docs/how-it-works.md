@@ -27,9 +27,10 @@ Moved out of `TODO.md` on 25 Oct 2026. `CLAUDE.md` is the writing rulebook; this
   repo root, public by design. For a one-off full submission, run the workflow
   by hand with "Submit every sitemap URL to IndexNow" ticked. The job runs after
   the deploy and can't block publishing.
-- **Cadence: Mon/Wed/Fri, one post a day site-wide** (owner decision D6,
-  21 Nov 2026; before that one a day, D1, and earlier one per series per day).
-  Current list: `_review/schedule-2026-11-21-d6.md`. `check_posts.py` only
+- **Cadence: two posts a week, Mondays and Thursdays, one a day site-wide**
+  (owner decision D13, 7 Dec 2026; before that Mon/Wed/Fri, D6, one a day, D1,
+  and earlier one per series per day). Current list:
+  `_review/schedule-2026-12-07-d13.md`. `check_posts.py` only
   warns when two posts from the SAME series share a date. A series skips a day when its next post links to a post
   that hasn't published yet — never reorder posts within a series, and never
   add a forward `post_url` to make a date work.
@@ -92,7 +93,7 @@ the owner as the gate between them. Neither merges or pushes to `main`.
    scheduled build publishes each post on its date.
 
 Dates follow the cadence rules above: the roadmap gives each post a date
-(first free Monday, Wednesday or Friday after the site's latest post, D6); if
+(first free Monday or Thursday after the site's latest post, D13); if
 that date is taken by the time drafting runs, the routine moves it and later
 posts of that roadmap to the next free days, keeping their order. Keep two to
 three weeks of written backlog so a skipped week leaves no gap.

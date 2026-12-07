@@ -17,6 +17,12 @@ term: "Quarterly results (YoY, QoQ, TTM)"
 
 ## Four times a year, misread four times a year
 
+**In short:** compare a quarter with the same quarter a year earlier (YoY,
+year on year), because most businesses are seasonal and the quarter just before
+(QoQ, quarter on quarter) mostly shows the season. To see the run rate, add up
+the last four quarters (TTM, trailing twelve months). One quarter on its own is
+too short and noisy to say whether a business is getting better or worse.
+
 Listed companies in India publish results every quarter, within 45 days of
 the quarter's end (60 for the fourth). That's the good news: you don't wait
 a year to learn how the business is doing. The bad news is that a quarter

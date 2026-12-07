@@ -15,6 +15,11 @@ rules_as_of: "September 2026"
 
 ## The one statistic worth knowing before you start
 
+**In short:** SEBI's studies of actual broker data found that most individual
+futures and options (F&O) traders lost money in every period measured from FY22
+to FY26: {{ f.fy26.loss_pct }}% of them in FY26 alone. This post shows those
+figures and the arithmetic of costs and leverage behind them.
+
 **F&O — Futures and Options** — is the derivatives segment of the Indian
 market: contracts whose value is derived from something else, usually a stock
 or an index, rather than being ownership of a business the way a share is.

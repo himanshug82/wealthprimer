@@ -17,6 +17,16 @@ Moved out of `TODO.md` on 25 Oct 2026. `CLAUDE.md` is the writing rulebook; this
   GitHub's own builder (Jekyll 3.10) also rebuilt main on every push and raced
   the workflow: whichever finished last was live. The workflow builds with
   `bundle exec jekyll build`, the Gemfile's versions, same as local and PR checks.
+- **IndexNow (added 7 Dec 2026).** After each deploy the `indexnow` job sends
+  the URLs that deploy added, or whose sitemap `lastmod` changed, to
+  api.indexnow.org, which shares them with Bing, Yandex, Seznam and Naver.
+  Google doesn't use it. The build saves the live sitemap before building, and
+  `scripts/indexnow.py diff` compares the two. Of the four daily runs, only the
+  first that publishes something sends anything. An edit without
+  `last_modified_at` isn't resent. The key is the `<32 hex>.txt` file in the
+  repo root, public by design. For a one-off full submission, run the workflow
+  by hand with "Submit every sitemap URL to IndexNow" ticked. The job runs after
+  the deploy and can't block publishing.
 - **Cadence: Mon/Wed/Fri, one post a day site-wide** (owner decision D6,
   21 Nov 2026; before that one a day, D1, and earlier one per series per day).
   Current list: `_review/schedule-2026-11-21-d6.md`. `check_posts.py` only
